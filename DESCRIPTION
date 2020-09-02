@@ -1,0 +1,16 @@
+Package: mypackage
+Title: Brings Together Some Useful Functions
+Version: 0.0.0.9000
+Authors@R: 
+    person(given = "Rob",
+           family = "Hayward",
+           role = c("aut", "cre"),
+           email = "robohay@gmail.com",
+           comment = structure("0000-0002-9310-1972", .Names = "ORCID"))
+Description: This package brings together some useful functions for assessing investment performance.
+License: LGPL
+Encoding: UTF-8
+LazyData: true
+RoxygenNote: 7.0.2
+Imports: 
+   
