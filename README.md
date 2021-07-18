@@ -5,6 +5,8 @@
 
 The goal of mypackage is to bring together some functions that I have been using and to test package creation. 
 
+This is from [this source](https://r-pkgs.org/whole-game.html)
+
 ## Installation
 
 Fork this repo.
