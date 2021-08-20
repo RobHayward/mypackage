@@ -17,7 +17,7 @@ acf2
 This function will report and plot the acf and pcf while removing the zero lag.
 }
 \examples{
-x <- c(NA, seq(1:10))
-acfs(x)
+x <- seq(1:20)
+acf2(x)
 # This is not mine.  I forget whoes it is.  Sorry.  By all means let me know and I will add it
 }

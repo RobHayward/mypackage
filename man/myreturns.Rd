@@ -2,7 +2,7 @@
 % Please edit documentation in R/myreturns.R
 \name{myreturns}
 \alias{myreturns}
-\title{myreturns will calculate the returns from a vector.}
+\title{myreturns}
 \usage{
 myreturns(x, reverse = FALSE)
 }
@@ -12,8 +12,16 @@ myreturns(x, reverse = FALSE)
 \item{reverse}{Boolean.  Numbers are expected to run from top to bottom. If they are from bottom to top, make reverse TRUE.}
 }
 \value{
-
+Series of returns with one less value than the original input
 }
 \description{
-myreturns will calculate the returns from a vector.
+Calculate returns from a series
+}
+\details{
+myreturns will calculate the returns from a vector.  The raw series (price) are expected to
+be running from top to bottom.  If they are reversed (bottom to top) use the reverse = TRUE.
+}
+\examples{
+x <- rnorm(100)
+myreturns(x)
 }
