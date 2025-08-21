@@ -4,12 +4,18 @@
 \alias{myreturns}
 \title{myreturns}
 \usage{
-myreturns(x, reverse = FALSE)
+myreturns(
+  x,
+  series = c("ascending", "descending"),
+  calculation = c("simple", "continuous")
+)
 }
 \arguments{
 \item{x}{numeric vector}
 
-\item{reverse}{Boolean.  Numbers are expected to run from top to bottom. If they are from bottom to top, make reverse TRUE.}
+\item{series}{Either 'ascending' or 'descending' depending on whether the data is running from bottom to top or top to bottom.}
+
+\item{calculation}{Either 'simple' for simple returns or 'continuous' for continuously compounded returns.}
 }
 \value{
 Series of returns with one less value than the original input
@@ -24,4 +30,5 @@ be running from top to bottom.  If they are reversed (bottom to top) use the rev
 \examples{
 x <- rnorm(100)
 myreturns(x)
+myreturns(x, 'ascending', 'continuous')
 }

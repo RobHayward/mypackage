@@ -6,7 +6,8 @@
 #' be running from top to bottom.  If they are reversed (bottom to top) use the reverse = TRUE.
 #'
 #' @param x numeric vector
-#' @param reverse Boolean.  Numbers are expected to run from top to bottom. If they are from bottom to top, make reverse TRUE.
+#' @param series Either 'ascending' or 'descending' depending on whether the data is running from bottom to top or top to bottom.
+#' @param calculation Either 'simple' for simple returns or 'continuous' for continuously compounded returns.
 #'
 #' @return
 #' Series of returns with one less value than the original input
@@ -14,11 +15,33 @@
 #'
 #' @examples
 #' x <- rnorm(100)
-#' \code{myreturns}(x)
-myreturns <- function(x, reverse = FALSE){
-  if(reverse == FALSE){
-  returnvalue <- x[1:length(x) - 1]/x[2:length(x)] - 1
-  } else
-    returnvalue <- x[2:length(x)]/x[1:length(x) -1] -1
-  return(returnvalue)
+#' myreturns(x)
+#' myreturns(x, 'ascending', 'continuous')
+myreturns <- function(x, series = c('ascending',
+                                    'descending'),
+                      calculation = c('simple',
+                                  'continuous')){
+  if(!is.numeric(x)){
+  stop("Input must be numeric")
+}
+ direction <- match.arg(series)
+ calculation <- match.arg(calculation)
+
+ if(direction == "descending"){
+   if(calculation == "simple"){
+     myreturns <- diff(x)/x[-length(x)]
+   } else {
+  if(calculation == 'continuous'){
+    myretrurns <- diff(log(x))
+  }}}
+if(direction == 'ascending'){
+    if(calculation  == 'simple'){
+  myreturns <- diff(x[length(x):1]) / x[length(x):2]
+  } else {
+  myreturns <- diff(log(x[length(x):1]))
+  myreturns <- rev(myreturns)
   }
+  }
+ return(myreturns)
+  }
+
