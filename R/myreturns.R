@@ -27,19 +27,19 @@ myreturns <- function(x, series = c('ascending',
  direction <- match.arg(series)
  calculation <- match.arg(calculation)
 
- if(direction == "descending"){
+ if(direction == "ascending"){
    if(calculation == "simple"){
      myreturns <- diff(x)/x[-length(x)]
    } else {
   if(calculation == 'continuous'){
     myretrurns <- diff(log(x))
   }}}
-if(direction == 'ascending'){
+if(direction == 'descending'){
     if(calculation  == 'simple'){
-  myreturns <- diff(x[length(x):1]) / x[length(x):2]
+  myreturns <- rev(diff(x[length(x):1]) / x[length(x):2])
   } else {
-  myreturns <- diff(log(x[length(x):1]))
-  myreturns <- rev(myreturns)
+  myreturns <- rev(diff(log(x[length(x):1])))
+  myreturns <- (myreturns)
   }
   }
  return(myreturns)
